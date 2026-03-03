@@ -206,25 +206,25 @@ li {
 
 .nav-wrap {
   min-height: 72px;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--snx-space-6);
+  column-gap: var(--snx-space-6);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--snx-space-3);
-  font-weight: 700;
 }
 
-.brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: linear-gradient(140deg, var(--snx-lime-400), var(--snx-lime-600));
-  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.2);
+.brand-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.site-nav {
+  justify-self: center;
 }
 
 .nav-list {
@@ -232,9 +232,24 @@ li {
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
   gap: var(--snx-space-5);
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--snx-space-4);
+}
+
+.login-link {
+  color: var(--snx-neutral-200);
+  font-weight: 500;
+}
+
+.btn-nav {
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
 }
 
 .hero-grid {
@@ -382,13 +397,29 @@ li {
   }
 
   .nav-wrap {
-    align-items: flex-start;
+    grid-template-columns: 1fr auto;
+    row-gap: var(--snx-space-3);
     padding: var(--snx-space-3) 0;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .nav-list {
     justify-content: flex-start;
     gap: var(--snx-space-3);
     font-size: 0.94rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    gap: var(--snx-space-3);
+  }
+
+  .btn-nav {
+    padding: 0.5rem 0.8rem;
   }
 }
