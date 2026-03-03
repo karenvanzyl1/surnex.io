@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import BlogCard from '../components/BlogCard.astro';
+import CTA from '../components/CTA.astro';
+
+const recentPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+<BaseLayout
+  title="Surnex | AI Visibility Intelligence for Agencies"
+  description="Measure AI mention share and citation trust with modern reporting workflows built for agencies."
+  path="/"
+>
+  <Hero />
+  <FeatureGrid />
+
+  <section class="section">
+    <div class="container">
+      <h2>Recent blog posts</h2>
+      <div class="blog-grid">
+        {recentPosts.map((post) => (
+          <BlogCard
+            href={`/blog/${post.slug}`}
+            title={post.data.title}
+            description={post.data.description}
+            date={post.data.pubDate}
+            readTime={post.data.readTime}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Establish your AI visibility baseline in days, not weeks"
+    copy="Move from ad-hoc prompt screenshots to repeatable agency reporting cycles your clients can audit."
+    href="/pricing"
+    label="See plans"
+  />
+</BaseLayout>

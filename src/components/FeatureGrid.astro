@@ -1,0 +1,33 @@
+---
+const items = [
+  {
+    title: 'Mention intelligence',
+    description: 'Measure where client brands are mentioned in AI answers by prompt cluster and market segment.'
+  },
+  {
+    title: 'Citation tracking',
+    description: 'Monitor cited source domains so your team can understand trust signals behind answer inclusion.'
+  },
+  {
+    title: 'Competitor benchmarks',
+    description: 'Compare mention share against a defined competitor set with stable month-over-month baselines.'
+  },
+  {
+    title: 'Trend delta alerts',
+    description: 'Spot visibility declines early and turn them into prioritized optimization tasks for delivery teams.'
+  }
+];
+---
+<section class="section">
+  <div class="container">
+    <h2>Built for high-accountability agency teams</h2>
+    <div class="feature-grid">
+      {items.map((item) => (
+        <article class="card feature-card">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

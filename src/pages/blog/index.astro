@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+<BaseLayout
+  title="Surnex Blog | AI Visibility Playbooks"
+  description="Practical agency guidance for AI visibility baselines, citation tracking, and reporting workflows."
+  path="/blog"
+>
+  <section class="section page-intro">
+    <div class="container">
+      <p class="eyebrow">Surnex blog</p>
+      <h1>AI visibility playbooks for agency operators</h1>
+      <p class="lead">Clear frameworks for mention intelligence, citation trust, and measurable reporting delivery.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container blog-grid">
+      {posts.map((post) => (
+        <BlogCard
+          href={`/blog/${post.slug}`}
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.pubDate}
+          readTime={post.data.readTime}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

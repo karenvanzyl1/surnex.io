@@ -1,0 +1,18 @@
+---
+import { navLinks } from '../data/site';
+---
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="/" class="brand" aria-label="Surnex homepage">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Surnex</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

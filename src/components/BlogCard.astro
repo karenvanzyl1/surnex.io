@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  date: Date;
+  readTime: string;
+}
+
+const { href, title, description, date, readTime } = Astro.props;
+const formattedDate = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+});
+---
+<article class="card blog-card">
+  <p class="meta">{formattedDate} · {readTime}</p>
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  <a class="link-accent" href={href}>Read article</a>
+</article>

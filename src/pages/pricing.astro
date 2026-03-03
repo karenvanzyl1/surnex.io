@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const plans = [
+  {
+    name: 'Starter',
+    price: '$149/mo',
+    copy: 'For small agency teams launching AI visibility reporting for early client cohorts.',
+    features: ['Up to 10 client workspaces', 'Mention Intelligence essentials', 'Citation Tracking snapshots']
+  },
+  {
+    name: 'Growth',
+    price: '$399/mo',
+    copy: 'For established agencies running structured monthly visibility reporting across retainers.',
+    features: ['Up to 40 client workspaces', 'Competitor benchmark packs', 'Trend delta alerts and exports'],
+    featured: true
+  },
+  {
+    name: 'Scale',
+    price: 'Custom',
+    copy: 'For network agencies requiring governance, larger account hierarchies, and rollout support.',
+    features: ['Custom workspace volume', 'Advanced governance controls', 'Priority onboarding support']
+  }
+];
+---
+<BaseLayout
+  title="Pricing | Surnex"
+  description="SaaS pricing for agency teams using Mention Intelligence and Citation Tracking to report AI visibility."
+  path="/pricing"
+>
+  <section class="section page-intro">
+    <div class="container content-prose">
+      <p class="eyebrow">Pricing</p>
+      <h1>Simple SaaS pricing for agency AI visibility delivery</h1>
+      <p>
+        Pick a plan based on account volume and reporting cadence. Surnex focuses on measurable workflows,
+        not guaranteed outcomes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container price-grid">
+      {plans.map((plan) => (
+        <article class:list={["card", "pricing-card", plan.featured && "pricing-card-featured"]}>
+          <p class="label">{plan.name}</p>
+          <h2>{plan.price}</h2>
+          <p>{plan.copy}</p>
+          <ul>
+            {plan.features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+          <a class={plan.featured ? 'btn btn-primary' : 'btn btn-secondary'} href="/blog/baseline-ai-visibility">
+            Start with baseline guide
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
